@@ -1608,7 +1608,7 @@
 
           <div class="filter-bar" role="tablist" aria-label="Filter projects">
             <div id="work-glider" class="filter-glider" aria-hidden="true"></div>
-            <button type="button" class="filter-btn active" data-work-filter="all" role="tab" aria-selected="true">All (5)</button>
+            <button type="button" class="filter-btn active" data-work-filter="all" role="tab" aria-selected="true">All (6)</button>
             <button type="button" class="filter-btn" data-work-filter="aiml" role="tab" aria-selected="false">AI &amp; Vision</button>
             <button type="button" class="filter-btn" data-work-filter="firmware" role="tab" aria-selected="false">Firmware &amp; Hardware</button>
           </div>
@@ -1656,6 +1656,50 @@
               <div class="project-footer">
                 <span class="project-tags">ESP32-S3 · pgvector · NVIDIA NIM · Supabase</span>
                 <span class="project-cta">Case study <span class="arrow" aria-hidden="true">&rarr;</span></span>
+              </div>
+            </div>
+          </button>
+
+          <!-- 1b. Improving CLIP Training (CSCE 633 team project) -->
+          <button type="button" class="project-card" data-cats="aiml" data-open-project="clip">
+            <div class="project-visual" aria-hidden="true">
+              <svg class="schematic-svg" viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="18" width="92" height="40" rx="8" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.2"/>
+                <text x="66" y="36" text-anchor="middle" fill="var(--text-1)" font-family="JetBrains Mono, monospace" font-size="9">ResNet-50</text>
+                <text x="66" y="49" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="7.6">image</text>
+
+                <rect x="20" y="72" width="92" height="40" rx="8" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.2"/>
+                <text x="66" y="90" text-anchor="middle" fill="var(--text-1)" font-family="JetBrains Mono, monospace" font-size="9">DistilBERT</text>
+                <text x="66" y="103" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="7.6">text</text>
+
+                <line x1="112" y1="38" x2="138" y2="58" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/>
+                <line x1="112" y1="92" x2="138" y2="72" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/>
+
+                <rect x="138" y="34" width="88" height="62" rx="8" stroke="var(--accent)" stroke-opacity="0.6" fill="var(--accent-soft)" stroke-width="1.2"/>
+                <text x="182" y="61" text-anchor="middle" fill="var(--text-1)" font-family="JetBrains Mono, monospace" font-size="9">SogCLR</text>
+                <text x="182" y="77" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="7.6">contrastive loss</text>
+
+                <line x1="226" y1="65" x2="246" y2="65" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+                <rect x="246" y="34" width="58" height="62" rx="8" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.2"/>
+                <text x="275" y="58" text-anchor="middle" fill="var(--text-1)" font-family="JetBrains Mono, monospace" font-size="9">Soup</text>
+                <text x="275" y="74" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="8">20.85</text>
+                <text x="275" y="86" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="6.8">vs 16.55</text>
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-kicker">Machine Learning · Texas A&amp;M CSCE 633</span>
+                <span class="project-year">Fall 2026</span>
+              </div>
+              <h3 class="project-title">Improving CLIP Training</h3>
+              <p class="project-desc">
+                Team project training a ResNet-50 + DistilBERT image-text model on 100k CC3M pairs. I built the training system, reproduced the SogCLR baseline, and wrote the weight-averaging code; the final model soup reached 20.85 vs. the 16.55 course baseline.
+              </p>
+              <div class="project-footer">
+                <span class="project-tags">PyTorch · CLIP · SogCLR · SLURM / HPRC</span>
+                <span class="project-cta">Details <span class="arrow" aria-hidden="true">&rarr;</span></span>
               </div>
             </div>
           </button>
@@ -2111,6 +2155,25 @@ async def detect(file: UploadFile = File(...)):
           { k: 'Edge Hardware', v: 'ESP32-S3, INMP441 I2S mic, MAX98357A amp, speaker, camera' },
           { k: 'Audio Protocol', v: '16 kHz / 16-bit mono PCM · RMS VAD (1.2 s) · 512 B WS / 16 ms' },
           { k: 'Cloud Stack', v: 'Supabase Storage, Edge Functions (Deno/TypeScript), LlamaParse' }
+        ]
+      },
+      clip: {
+        kicker: 'Team Project · CSCE 633 Machine Learning, Texas A&M (Fall 2026)',
+        title: 'Improving CLIP Training',
+        lead: 'A three-person study of loss functions and optimizers for training a ResNet-50 + DistilBERT image-text model on a 100k-pair CC3M subset (batch size 128, 30 epochs), scored on COCO retrieval and ImageNet zero-shot accuracy.',
+        highlights: [
+          'Built the resumable PyTorch training and evaluation system used for the 90 training runs on Texas A&M HPRC GPUs.',
+          'Reproduced the course SogCLR baseline (17.03 vs. 16.55 reported) and led the loss-function comparison: global contrastive losses (SogCLR, iSogCLR) beat every mini-batch loss by 2.2–3.8 points.',
+          'Wrote the TDWA weight-averaging code (an idea the team conceived together) for combining runs that share initialization but see the data in different orders.',
+          'Team result: a per-encoder greedy model soup reached a 20.85 validation average vs. the 16.55 course baseline.'
+        ],
+        specs: [
+          { k: 'My Role', v: 'Training system, SogCLR baseline & loss comparison, TDWA averaging code' },
+          { k: 'Model', v: 'ResNet-50 image encoder + DistilBERT text encoder, 256-d projections' },
+          { k: 'Data & Budget', v: '100k CC3M pairs · batch 128 · 30 epochs · 90 runs' },
+          { k: 'Evaluation', v: 'Mean of COCO I2T R@1, COCO T2I R@1 and ImageNet zero-shot top-1' },
+          { k: 'Compute', v: 'PyTorch, SLURM on Texas A&M HPRC (A100 / A40 GPUs)' },
+          { k: 'Code', v: '<a href="https://github.com/Harshal-Muthiyan/MLCSCE633-CLIP-Training" target="_blank" rel="noopener">GitHub repository</a>' }
         ]
       },
       automaton: {
